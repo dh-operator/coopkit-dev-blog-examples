@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>테스트 폼과 테이블</title>
+    <style>
+      body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; padding: 24px; }
+      form { margin-bottom: 16px; }
+      label { display: inline-block; width: 80px; }
+      input { padding: 6px 8px; margin-right: 8px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #ddd; padding: 8px; }
+      th { background: #f4f4f4; }
+    </style>
+  </head>
+  <body>
+    <h1>테스트 폼</h1>
+    <form id="entry-form">
+      <label for="name">이름</label>
+      <input id="name" name="name" type="text" required />
+      <label for="email">이메일</label>
+      <input id="email" name="email" type="email" required />
+      <button id="submit" type="submit">추가</button>
+    </form>
+
+    <h2>데이터 테이블</h2>
+    <table>
+      <thead>
+        <tr><th>이름</th><th>이메일</th></tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td>테스트</td><td>test@example.com</td></tr>
+      </tbody>
+    </table>
+
+    <script>
+      const form = document.getElementById('entry-form');
+      const rows = document.getElementById('rows');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        if (!name || !email) return;
+        const tr = document.createElement('tr');
+        const tdName = document.createElement('td');
+        tdName.textContent = name;
+        const tdEmail = document.createElement('td');
+        tdEmail.textContent = email;
+        tr.appendChild(tdName);
+        tr.appendChild(tdEmail);
+        rows.appendChild(tr);
+        form.reset();
+      });
+    </script>
+  </body>
+  </html>

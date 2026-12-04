@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      # .env에서 읽는다. 없으면 compose가 오류로 멈춘다.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env에 비밀번호를 적으세요}
+      POSTGRES_DB: app
+    ports:
+      # 127.0.0.1을 빼고 "54329:5432"만 쓰면 같은 네트워크 전체에 열린다.
+      - "127.0.0.1:54329:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
