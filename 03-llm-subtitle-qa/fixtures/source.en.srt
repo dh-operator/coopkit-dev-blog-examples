@@ -1,0 +1,15 @@
+1
+00:00:01,000 --> 00:00:03,000
+Hello, world!
+
+2
+00:00:03,500 --> 00:00:06,000
+The number is 123.
+
+3
+00:00:06,100 --> 00:00:09,000
+This is a long line that might be difficult to read quickly.
+
+4
+00:00:09,000 --> 00:00:11,000
+We will translate this line.

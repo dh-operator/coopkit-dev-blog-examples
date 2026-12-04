@@ -1,0 +1,6 @@
+# 2026-12-03 기준 최신 조합에서 테스트 통과 (Python 3.13)
+google-api-python-client==2.202.0
+google-auth==2.63.2
+google-auth-oauthlib==1.5.0
+pytest==9.2.0
+click==8.5.1

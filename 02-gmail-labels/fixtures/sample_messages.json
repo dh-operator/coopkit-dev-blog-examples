@@ -1,0 +1,35 @@
+[
+  {
+    "id": "m1",
+    "threadId": "t1",
+    "snippet": "공지 사항 안내",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "hr@example.com"},
+        {"name": "Subject", "value": "[공지] 연말 휴무 안내"}
+      ]
+    }
+  },
+  {
+    "id": "m2",
+    "threadId": "t2",
+    "snippet": "영수증이 발행되었습니다",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "billing@shop.example"},
+        {"name": "Subject", "value": "Your receipt for order #1234"}
+      ]
+    }
+  },
+  {
+    "id": "m3",
+    "threadId": "t3",
+    "snippet": "뉴스레터 12월호",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "news@newsletter.example"},
+        {"name": "Subject", "value": "Company Newsletter December"}
+      ]
+    }
+  }
+]
